@@ -2,11 +2,8 @@ import org.gradle.api.initialization.resolve.RepositoriesMode
 
 pluginManagement {
     repositories {
-        maven {
-            name = "stellardriftReleases"
-            url = "https://repo.stellardrift.ca/repository/internal/"
-            mavenContent { releasesOnly() }
-        }
+        gradlePluginPortal()
+        mavenCentral()
     }
 }
 
