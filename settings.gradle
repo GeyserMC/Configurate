@@ -1,10 +1,7 @@
 pluginManagement {
     repositories {
-        maven {
-            name = "stellardriftReleases"
-            url = "https://repo.stellardrift.ca/maven/internal/"
-            mavenContent { releasesOnly() }
-        }
+        gradlePluginPortal()
+        mavenCentral()
         maven {
             name = "papermcSnapshots"
             url = "https://repo.papermc.io/repository/maven-snapshots/"
@@ -21,6 +18,11 @@ dependencyResolutionManagement {
     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     repositories {
         pluginManagement.repositories.each(it.&add)
+        maven {
+            name = "minecraftLibraries"
+            url = "https://libraries.minecraft.net/"
+            content { includeGroup("com.mojang") }
+        }
         // Allow checkstyle only to be resolved from mavenLocal if set to a snapshot
         if (settings.hasProperty('checkstyleVersion') && checkstyleVersion.endsWith("-SNAPSHOT")) {
             mavenLocal {

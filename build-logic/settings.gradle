@@ -1,10 +1,7 @@
 pluginManagement {
     repositories {
-        maven {
-            name = "stellardriftReleases"
-            url = "https://repo.stellardrift.ca/maven/internal/"
-            mavenContent { releasesOnly() }
-        }
+        gradlePluginPortal()
+        mavenCentral()
         maven {
             name = "papermcSnapshots"
             url = "https://repo.papermc.io/repository/maven-snapshots/"
